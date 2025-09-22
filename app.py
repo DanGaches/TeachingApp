@@ -170,11 +170,23 @@ if st.button("Generate Form"):
             "{{week}}": week
         }
 
-        output_filename = f"T{term} Wk {week} - Observation of Other Teachers.docx"
-        template_path = TEMPLATE_OBS
+        output_path = os.path.join(OUTPUT_FOLDER, output_filename)
 
-    output_path = os.path.join(OUTPUT_FOLDER, output_filename)
+# Fill the Word template
+fill_docx(template_path, replacements, output_path)
 
-    fill_docx(template_path, replacements, output_path)
-    st.success(f"Form saved as {output_filename} in {OUTPUT_FOLDER}")
-    st.write("You can now open the Word document to view or print it.")
+# Success message
+st.success(f"Form saved as {output_filename} in {OUTPUT_FOLDER}")
+st.write("You can now open the Word document to view or print it.")
+
+# -------------------------------
+# Download button for the user
+# -------------------------------
+with open(output_path, "rb") as file:
+    st.download_button(
+        label="Download Filled Form",
+        data=file,
+        file_name=output_filename,
+        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    )
+
